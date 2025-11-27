@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="homely-bg" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#FF6A1A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="32" y="32" width="448" height="448" rx="120" fill="url(#homely-bg)"/>
+
+  <!-- Inner soft square for depth -->
+  <rect x="96" y="112" width="320" height="304" rx="80" fill="#FF812E" opacity="0.75"/>
+
+  <!-- House outline -->
+  <path
+    d="M160 240L256 160L352 240V360C352 371.046 343.046 380 332 380H180C168.954 380 160 371.046 160 360V240Z"
+    fill="none"
+    stroke="white"
+    stroke-width="28"
+    stroke-linejoin="round"
+  />
+
+  <!-- Door / entry -->
+  <path
+    d="M228 380V312C228 303.716 234.716 297 243 297H269C277.284 297 284 303.716 284 312V380"
+    fill="none"
+    stroke="white"
+    stroke-width="28"
+    stroke-linecap="round"
+  />
+</svg>

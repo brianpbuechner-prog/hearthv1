@@ -1,26 +1,157 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- Base light theme ---------- */
+
+body {
+  background-color: #fff4e5; /* warm cream similar to logo bg */
+  color: #3b1a0b; /* deep brown text */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter',
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---------- Dark theme root ---------- */
+
+html.dark,
+body.dark {
+  background-color: #020617; /* very dark slate */
+  color: #e5e7eb; /* slate-200 */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html.dark body,
+body.dark {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+/* Images nicely rounded */
+img {
+  border-radius: 0.75rem;
+}
+
+/* Optional: Soft scrollbar (Safari/Chrome) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ffb15e; /* warm orange scroll thumb */
+  border-radius: 999px;
+}
+
+/* Soft fade-up animation */
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-fade-up-soft {
+  animation: fade-up-soft 0.35s ease-out both;
+}
+
+/* ---------- Reusable components (no @apply) ---------- */
+
+/* Primary pill button – matches the orange icon */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: 9999px;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.1s ease;
+  background-color: #ff8a3c;
+  color: #ffffff;
+}
+
+.btn:hover {
+  background-color: #ea580c;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+  transform: translateY(-0.5px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Secondary / outline button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #fed7aa;
+  background-color: #fff7ed;
+  color: #3b1a0b;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #ffedd5;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+/* Dark-mode override for secondary buttons */
+html.dark .btn-secondary {
+  background-color: #0f172a;
+  border-color: #1e293b;
+  color: #e5e7eb;
+}
+
+html.dark .btn-secondary:hover {
+  background-color: #111827;
+}
+
+/* Text-style link with orange accent */
+.link-btn {
+  color: #ff8a3c;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.75rem; /* text-xs-ish */
+}
+
+.link-btn:hover {
+  opacity: 0.85;
+}
+
+/* Main cards / tiles */
+.card {
+  border-radius: 1rem; /* rounded-2xl */
+  border: 1px solid #fed7aa;
+  background-color: #fff7ed;
+  padding: 1.25rem; /* p-5 */
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .card {
+  background-color: #0f172a;
+  border-color: #1f2937;
+}
+/* --- Ensure SVG icons (like Heroicons) are always visible --- */
+svg {
+  display: inline-block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }

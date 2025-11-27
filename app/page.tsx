@@ -1,65 +1,102 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Logo from "@/components/Logo";
+import { supabase } from "@/lib/supabaseClient";
+
+export default function HomePage() {
+  const [prompt, setPrompt] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    (async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      setIsLoggedIn(!!user);
+    })();
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = prompt.trim();
+    if (trimmed) {
+      const encoded = encodeURIComponent(trimmed);
+      router.push(`/issues/new?description=${encoded}`);
+    } else {
+      router.push("/issues/new");
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="w-full max-w-xl space-y-8 animate-fade-up-soft">
+        {/* Logo centered */}
+        <div className="flex justify-center">
+          <Logo size="lg" showWordmark />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Main card */}
+        <form onSubmit={handleSubmit} className="card space-y-4">
+          <div className="text-center">
+            <label className="block text-sm font-semibold text-[#3B1A0B] dark:text-slate-50 mb-1">
+              How can Homely help with your home?
+            </label>
+            <p className="text-[11px] text-[#9A5B32] dark:text-slate-300">
+              Type a quick description or add a photo.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <input
+              type="text"
+              className="w-full border border-[#FED7AA] dark:border-slate-700 rounded-full px-4 py-2 text-sm bg-[#FFF7ED] dark:bg-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#FF8A3C]/60"
+              placeholder={`Example: "There's a drip under my kitchen sink"`}
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <div className="flex items-center justify-between gap-3 text-xs">
+              <label className="inline-flex items-center gap-2 text-[#9A5B32] dark:text-slate-300 cursor-pointer">
+                <span className="inline-flex h-7 w-7 rounded-full bg-[#FFF4E5] dark:bg-slate-800 border border-[#FED7AA] dark:border-slate-700 items-center justify-center text-[14px]">
+                  📷
+                </span>
+                <span>Add a photo</span>
+                <input type="file" accept="image/*" className="hidden" />
+              </label>
+
+              <button type="submit" className="btn text-xs">
+                Continue with Homely
+              </button>
+            </div>
+          </div>
+
+          <p className="text-[10px] text-center text-[#9A5B32] dark:text-slate-400">
+            Sign in to save your diagnoses and providers.
+          </p>
+        </form>
+
+        {/* Auth actions */}
+        <div className="text-center">
+          {isLoggedIn ? (
+            <Link href="/dashboard" className="btn-secondary text-xs">
+              Go to dashboard
+            </Link>
+          ) : (
+            <div className="flex items-center justify-center gap-3 text-xs">
+              <Link href="/auth" className="btn-secondary text-xs">
+                Log in
+              </Link>
+              <Link href="/auth" className="btn text-xs">
+                Create a free account
+              </Link>
+            </div>
+          )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
